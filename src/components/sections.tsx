@@ -147,7 +147,7 @@ export function Hero({ t, lang }: LinkProps) {
           <a href="#contact" className={primaryButton}>
             {t.hero.primary}
           </a>
-          <Link href={`/${lang}/tournaments`} className={heatButton}>
+          <Link href={`/${lang}/tournaments/heat-sea`} className={heatButton}>
             {t.hero.secondary}
           </Link>
         </div>
