@@ -200,7 +200,7 @@ export function Upcoming({ t, lang }: LinkProps) {
         { label: t.heatSea.playoffTitle, value: heatSeaStageDate("playoff") },
         { label: t.heatSea.finalTitle, value: heatSeaStageDate("final") },
       ],
-      href: `/${lang}/tournaments/heat-sea#groups`,
+      href: `/${lang}/tournaments/heat-sea#group-a`,
       link: t.upcoming.tournamentLink,
       accent: "text-heat-text",
       buttonClass: heatButton,
@@ -570,12 +570,12 @@ export function HeatSeaHero({ t, lang }: LinkProps) {
           <p className="mt-5 max-w-2xl leading-relaxed text-body">{t.heatSea.lead}</p>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href="#groups" className={heatButton}>
+            <a href="#group-a" className={heatButton}>
               {t.heatSea.resultsLink}
             </a>
-            <Link href={`/${lang}/tournaments/heat`} className={inverseButton}>
-              {t.heatSea.backToHeat}
-            </Link>
+            <a href="#stages" className={inverseButton}>
+              {t.heatSea.upcomingMatchesLink}
+            </a>
           </div>
         </div>
 

@@ -19,7 +19,7 @@ const banners = [
     eyebrow: 'Delta Force Dream HEAT',
     title: 'Champions: Bách Quỷ Dạ Hành',
     body: 'Results, standings and the FMVP of our latest tournament.',
-    href: '/en/tournaments/heat',
+    href: '/en/tournaments/heat-sea',
     cta: 'See results',
   },
   {
