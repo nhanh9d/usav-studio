@@ -382,7 +382,7 @@ const en: Dictionary = {
   },
   heatSea: {
     eyebrow: "Tournament in progress",
-    lead: "DF HEAT SEA is a Southeast Asian regional tournament organized by USAV with ROG Community ID, bringing together teams from Vietnam, Thailand and Indonesia to compete for a spot in the semifinal and grand final.",
+    lead: "DF HEAT SEA is a SEA region tournament organized by USAV with ROG Community ID, bringing together teams from Vietnam, Thailand and Indonesia to compete for a spot in the semifinal and grand final.",
     groupStageTitle: "Group stage results",
     groupStageLead: "Groups A, B and C finished on 21-22.11.2026. Each group's top 1-2 advanced straight to the Vietnam Finals, top 3-4 go to the Play-Off.",
     stagesTitle: "Upcoming schedule",
