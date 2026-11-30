@@ -664,7 +664,15 @@ export function HeatSeaScoreboard({
   );
 
   return (
-    <section id={id} className="panel border-t border-line bg-ink py-20 sm:py-28">
+    <section id={id} className="panel relative isolate overflow-hidden border-t border-line bg-ink py-20 sm:py-28">
+      <Image
+        src={heatSeaTeamLogos[group.standings[0].team]!}
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover opacity-25 blur-md"
+      />
+      <div className="absolute inset-0 -z-10 bg-ink/85" />
       <div className={container}>
         <SectionHeading
           tone="heat"
@@ -686,7 +694,18 @@ export function HeatSeaFinal({ t }: Props) {
   );
 
   return (
-    <section id="chung-ket-vn" className="panel border-t border-line bg-ink py-20 sm:py-28">
+    <section
+      id="chung-ket-vn"
+      className="panel relative isolate overflow-hidden border-t border-line bg-ink py-20 sm:py-28"
+    >
+      <Image
+        src={heatSeaTeamLogos[heatSeaFinalGroup.standings[0].team]!}
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover opacity-25 blur-md"
+      />
+      <div className="absolute inset-0 -z-10 bg-ink/85" />
       <div className={container}>
         <SectionHeading
           tone="heat"
