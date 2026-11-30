@@ -58,6 +58,9 @@ import logoRog from "../../public/images/teams/rog.png";
 import logoSpiritBreaker from "../../public/images/teams/spirit-breaker.png";
 import logoTarunkXVhl from "../../public/images/teams/tarunk-x-vhl.png";
 import logoUndercover from "../../public/images/teams/undercover.png";
+import posterBachQuyDaHanh from "../../public/images/posts/bach-quy-da-hanh.png";
+import posterDreamToFuture from "../../public/images/posts/dream-to-future.png";
+import posterKnightOfGlory from "../../public/images/posts/knight-of-glory.png";
 
 // Team-name keys must match the `team` strings in `heatSeaGroups` (content/site.ts) exactly.
 const heatSeaTeamLogos: Partial<Record<string, StaticImageData>> = {
@@ -87,6 +90,14 @@ const heatSeaTeamLogos: Partial<Record<string, StaticImageData>> = {
   "Spirit Breaker": logoSpiritBreaker,
   "Tarunk x VHL": logoTarunkXVhl,
   Undercover: logoUndercover,
+};
+
+// Official roster posters, used as a scoreboard section's banner for its rank-1 team.
+// Falls back to that team's plain logo (see ScoreboardBanner) when no poster exists yet.
+const heatSeaTeamPosters: Partial<Record<string, StaticImageData>> = {
+  "Dream To Future": posterDreamToFuture,
+  "Knight Of Glory": posterKnightOfGlory,
+  "Bách Quỷ Dạ Hành": posterBachQuyDaHanh,
 };
 
 // Every section is a `.panel`: one full screen in full-page mode (see globals.css and ScrollNav).
@@ -651,6 +662,29 @@ function ScoreboardTable({
   );
 }
 
+// A scoreboard section's full-bleed banner: the rank-1 team's official roster poster where
+// available, falling back to its plain logo (blurred, since a small logo stretched full-bleed
+// needs softening that a poster photo doesn't).
+function ScoreboardBanner({ team }: { team: string }) {
+  const poster = heatSeaTeamPosters[team];
+  return (
+    <>
+      <Image
+        src={poster ?? heatSeaTeamLogos[team]!}
+        alt=""
+        fill
+        sizes="100vw"
+        className={`-z-20 object-cover ${poster ? "object-top opacity-80" : "opacity-25 blur-md"}`}
+      />
+      <div
+        className={`absolute inset-0 -z-10 bg-gradient-to-b ${
+          poster ? "from-ink/10 via-ink/60 to-ink" : "from-ink/40 via-ink/85 to-ink"
+        }`}
+      />
+    </>
+  );
+}
+
 // One DF HEAT SEA group-stage scoreboard (Bảng A/B/C), each its own full section.
 export function HeatSeaScoreboard({
   t,
@@ -665,14 +699,7 @@ export function HeatSeaScoreboard({
 
   return (
     <section id={id} className="panel relative isolate overflow-hidden border-t border-line bg-ink py-20 sm:py-28">
-      <Image
-        src={heatSeaTeamLogos[group.standings[0].team]!}
-        alt=""
-        fill
-        sizes="100vw"
-        className="-z-20 object-cover opacity-25 blur-md"
-      />
-      <div className="absolute inset-0 -z-10 bg-ink/85" />
+      <ScoreboardBanner team={group.standings[0].team} />
       <div className={container}>
         <SectionHeading
           tone="heat"
@@ -698,14 +725,7 @@ export function HeatSeaFinal({ t }: Props) {
       id="chung-ket-vn"
       className="panel relative isolate overflow-hidden border-t border-line bg-ink py-20 sm:py-28"
     >
-      <Image
-        src={heatSeaTeamLogos[heatSeaFinalGroup.standings[0].team]!}
-        alt=""
-        fill
-        sizes="100vw"
-        className="-z-20 object-cover opacity-25 blur-md"
-      />
-      <div className="absolute inset-0 -z-10 bg-ink/85" />
+      <ScoreboardBanner team={heatSeaFinalGroup.standings[0].team} />
       <div className={container}>
         <SectionHeading
           tone="heat"
