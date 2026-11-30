@@ -6,7 +6,7 @@ export default function SectionHeading({
   level = 2,
 }: {
   eyebrow: string;
-  title: string;
+  title?: string;
   lead?: string;
   tone?: "neon" | "heat";
   level?: 1 | 2;
@@ -25,9 +25,11 @@ export default function SectionHeading({
         </span>
         {eyebrow}
       </p>
-      <Heading className="mt-3 font-display text-4xl font-extrabold uppercase italic leading-[1.1] text-heading sm:text-5xl">
-        {title}
-      </Heading>
+      {title && (
+        <Heading className="mt-3 font-display text-4xl font-extrabold uppercase italic leading-[1.1] text-heading sm:text-5xl">
+          {title}
+        </Heading>
+      )}
       {lead && <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{lead}</p>}
     </div>
   );

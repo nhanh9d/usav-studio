@@ -1,10 +1,23 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import Gallery from "@/components/Gallery";
 import PdfViewer from "@/components/PdfViewer";
 import SectionHeading from "@/components/SectionHeading";
 import type { Dictionary } from "@/content/dictionaries";
-import { contact, event, heat, heatResults, team, weaponMeta, type Locale } from "@/content/site";
+import {
+  contact,
+  event,
+  heat,
+  heatResults,
+  heatSea,
+  heatSeaFinalGroup,
+  heatSeaGroups,
+  heatSeaStageDate,
+  heatSeaStages,
+  team,
+  weaponMeta,
+  type Locale,
+} from "@/content/site";
 import breakoutPoster from "../../public/images/breakout-poster.jpg";
 import communityEvent from "../../public/images/community-event.jpg";
 import controlRoom from "../../public/images/control-room.jpg";
@@ -13,10 +26,68 @@ import eventInvite from "../../public/images/event-invite.jpg";
 import heatFmvp from "../../public/images/dfdheat-fmvp.jpg";
 import heatPoster from "../../public/images/heat-poster.jpg";
 import heatScoreboard from "../../public/images/dfdheat-scoreboard.jpg";
+import heatSeaHero from "../../public/images/heat-sea-hero.png";
 import heatWinner from "../../public/images/dfdheat-winner.jpg";
 import productionCrew from "../../public/images/production-crew.jpg";
 import recapCard from "../../public/images/recap-card.jpg";
 import scoreboardDesk from "../../public/images/scoreboard-desk.jpg";
+import logoBachQuyDaHanh from "../../public/images/teams/bach-quy-da-hanh.png";
+import logoBlackTriad from "../../public/images/teams/black-triad.png";
+import logoCerberusEsports from "../../public/images/teams/cerberus-esports.png";
+import logoDeltaForceDefault from "../../public/images/teams/delta-force-default.png";
+import logoDrake from "../../public/images/teams/drake.png";
+import logoDreamToFuture from "../../public/images/teams/dream-to-future.png";
+import logoIfinityFunnyMoments from "../../public/images/teams/ifinity-funny-moments.png";
+import logoIfnEmperor from "../../public/images/teams/ifn-emperor.png";
+import logoJokerOmega from "../../public/images/teams/joker-omega.png";
+import logoKnightOfGlory from "../../public/images/teams/knight-of-glory.png";
+import logoMuaDongGaming from "../../public/images/teams/mua-dong-gaming.png";
+import logoRevengeTrio from "../../public/images/teams/revenge-trio.png";
+import logoSample from "../../public/images/teams/sample.png";
+import logoSimple from "../../public/images/teams/simple.png";
+import logoTheExpendables from "../../public/images/teams/the-expendables.png";
+import logoUsav from "../../public/images/teams/usav.png";
+import logo90s from "../../public/images/teams/90s.png";
+import logoDoubleAgent from "../../public/images/teams/double-agent.png";
+import logoFlanker from "../../public/images/teams/flanker.png";
+import logoHehe from "../../public/images/teams/hehe.png";
+import logoIwuk from "../../public/images/teams/iwuk.png";
+import logoLittlePig from "../../public/images/teams/little-pig.png";
+import logoMoogrobGang from "../../public/images/teams/moogrob-gang.png";
+import logoRog from "../../public/images/teams/rog.png";
+import logoSpiritBreaker from "../../public/images/teams/spirit-breaker.png";
+import logoTarunkXVhl from "../../public/images/teams/tarunk-x-vhl.png";
+import logoUndercover from "../../public/images/teams/undercover.png";
+
+// Team-name keys must match the `team` strings in `heatSeaGroups` (content/site.ts) exactly.
+const heatSeaTeamLogos: Partial<Record<string, StaticImageData>> = {
+  "Dream To Future": logoDreamToFuture,
+  "Joker Omega": logoJokerOmega,
+  USAV: logoUsav,
+  SIMPLE: logoSimple,
+  "Black Triad": logoBlackTriad,
+  "Knight Of Glory": logoKnightOfGlory,
+  "THE EXPENDABLES": logoTheExpendables,
+  "Cerberus Esports": logoCerberusEsports,
+  Drake: logoDrake,
+  "IFN Emperor": logoIfnEmperor,
+  "Bách Quỷ Dạ Hành": logoBachQuyDaHanh,
+  "Mùa Đông Gaming": logoMuaDongGaming,
+  "Revenge Trio": logoRevengeTrio,
+  SAMPLE: logoSample,
+  "Ifinity Funny Moments": logoIfinityFunnyMoments,
+  "90s": logo90s,
+  "Double Agent": logoDoubleAgent,
+  Flanker: logoFlanker,
+  HEHE: logoHehe,
+  "Inside Who You Know": logoIwuk,
+  "Little Pig": logoLittlePig,
+  "Moogrob Gang": logoMoogrobGang,
+  ROG: logoRog,
+  "Spirit Breaker": logoSpiritBreaker,
+  "Tarunk x VHL": logoTarunkXVhl,
+  Undercover: logoUndercover,
+};
 
 // Every section is a `.panel`: one full screen in full-page mode (see globals.css and ScrollNav).
 // `level={1}` is passed to the first section of a page so its heading becomes the page <h1>.
@@ -121,15 +192,15 @@ export function Upcoming({ t, lang }: LinkProps) {
   const cards = [
     {
       label: t.upcoming.tournamentLabel,
-      name: `${heat.name} ${heat.edition}`,
-      image: heatPoster,
-      alt: t.heat.posterAlt,
+      name: heatSea.name,
+      image: scoreboardDesk,
+      alt: t.heatSea.eyebrow,
       facts: [
-        { label: t.heat.matches, value: heat.matches },
-        { label: t.results.champion, value: heatResults.champion.team },
-        { label: t.results.fmvp, value: `${heatResults.fmvp.tag} | ${heatResults.fmvp.player}` },
+        { label: t.heatSea.groupStageTitle, value: heatSea.groupStageDates },
+        { label: t.heatSea.playoffTitle, value: heatSeaStageDate("playoff") },
+        { label: t.heatSea.finalTitle, value: heatSeaStageDate("final") },
       ],
-      href: `/${lang}/tournaments/heat#results`,
+      href: `/${lang}/tournaments/heat-sea#groups`,
       link: t.upcoming.tournamentLink,
       accent: "text-heat-text",
       buttonClass: heatButton,
@@ -195,9 +266,9 @@ export function Upcoming({ t, lang }: LinkProps) {
 // Overview page hero: what the studio does with tournaments, plus the latest one.
 export function TournamentsHero({ t, lang }: LinkProps) {
   const facts = [
-    { label: t.heat.matches, value: `${heat.matches}.${heat.year}` },
-    { label: t.results.champion, value: heatResults.champion.team },
-    { label: t.heat.prize, value: heat.prize },
+    { label: t.heatSea.groupStageTitle, value: heatSea.groupStageDates },
+    { label: t.heatSea.playoffTitle, value: heatSeaStageDate("playoff") },
+    { label: t.heatSea.finalTitle, value: heatSeaStageDate("final") },
   ];
 
   return (
@@ -219,8 +290,8 @@ export function TournamentsHero({ t, lang }: LinkProps) {
 
         <article className="flex flex-col border border-heat/40 bg-ink sm:flex-row">
           <Image
-            src={heatPoster}
-            alt={t.heat.posterAlt}
+            src={scoreboardDesk}
+            alt={t.heatSea.eyebrow}
             placeholder="blur"
             sizes="(min-width: 640px) 12rem, 100vw"
             className="aspect-video w-full object-cover object-[center_25%] sm:aspect-auto sm:h-auto sm:w-48 sm:shrink-0"
@@ -228,10 +299,10 @@ export function TournamentsHero({ t, lang }: LinkProps) {
           <div className="flex flex-1 flex-col p-6">
             <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-heat-text">
               {t.tournaments.latest}
-              <span className="border border-heat/50 px-2 py-0.5 text-[0.65rem] tracking-wider">{t.tournaments.finished}</span>
+              <span className="border border-heat/50 px-2 py-0.5 text-[0.65rem] tracking-wider">{t.tournaments.ongoing}</span>
             </p>
             <h2 className="mt-2 font-display text-3xl font-extrabold uppercase italic leading-tight text-heading">
-              {`${heat.name} ${heat.edition}`}
+              {heatSea.name}
             </h2>
             <dl className="mt-4 space-y-2 text-sm">
               {facts.map((fact) => (
@@ -242,7 +313,7 @@ export function TournamentsHero({ t, lang }: LinkProps) {
               ))}
             </dl>
             <div className="mt-auto pt-6">
-              <Link href={`/${lang}/tournaments/heat`} className={`${heatButton} inline-block !px-6 !py-2 !text-lg`}>
+              <Link href={`/${lang}/tournaments/heat-sea`} className={`${heatButton} inline-block !px-6 !py-2 !text-lg`}>
                 {t.tournaments.link}
               </Link>
             </div>
@@ -474,6 +545,257 @@ export function HeatResults({ t }: Props) {
   );
 }
 
+// DF HEAT SEA page hero: USAV x ROG Community ID regional tournament, still in progress.
+export function HeatSeaHero({ t, lang }: LinkProps) {
+  return (
+    <section id="overview" className="panel relative isolate overflow-hidden pt-16">
+      <Image src={heatSeaHero} alt="" fill priority sizes="100vw" className="-z-20 scale-110 object-cover object-top blur-xl" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/75 via-ink/85 to-ink" />
+
+      <div className={`${container} grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]`}>
+        <div>
+          <Link href={`/${lang}/tournaments`} className="text-sm font-medium text-muted transition-colors hover:text-heading">
+            <span aria-hidden="true">←</span> {t.tournaments.back}
+          </Link>
+          <p className="mt-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-heat-text">
+            <span aria-hidden="true" className="font-display text-base italic tracking-normal">
+              {"///"}
+            </span>
+            {t.heatSea.eyebrow}
+          </p>
+          <h1 className="mt-3 font-display text-5xl font-extrabold uppercase italic leading-[1.05] text-heading sm:text-6xl">
+            {heatSea.name}
+          </h1>
+          <p className="mt-2 text-sm font-semibold uppercase tracking-[0.15em] text-heat-text">{heatSea.organizer}</p>
+          <p className="mt-5 max-w-2xl leading-relaxed text-body">{t.heatSea.lead}</p>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a href="#groups" className={heatButton}>
+              {t.heatSea.resultsLink}
+            </a>
+            <Link href={`/${lang}/tournaments/heat`} className={inverseButton}>
+              {t.heatSea.backToHeat}
+            </Link>
+          </div>
+        </div>
+
+        <div className="relative order-first mx-auto w-full max-w-sm lg:order-none lg:max-w-none">
+          <div className="absolute -inset-3 -z-10 bg-heat/25 blur-2xl" aria-hidden="true" />
+          <Image
+            src={heatSeaHero}
+            alt={t.heatSea.posterAlt}
+            placeholder="blur"
+            priority
+            sizes="(min-width: 1024px) 28rem, 60vw"
+            className="h-auto w-full border border-heat/40"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// A single standings table: rank, team (with logo), mandel, kills, assets, total.
+function ScoreboardTable({
+  t,
+  standings,
+}: Props & { standings: readonly { team: string; mandel: number; kills: number; assets: number; total: number }[] }) {
+  const columns = [t.results.mandel, t.results.killPoints, t.results.assetPoints];
+
+  return (
+    <div className="mt-6 overflow-x-auto border border-line fp:mt-4">
+      <table className="w-full min-w-[28rem] text-left text-sm">
+        <thead className="bg-panel text-xs uppercase tracking-wider text-muted">
+          <tr>
+            <th scope="col" className="px-3 py-2.5">{t.results.rank}</th>
+            <th scope="col" className="px-3 py-2.5">{t.results.team}</th>
+            {columns.map((label) => (
+              <th key={label} scope="col" className="px-3 py-2.5 text-right">
+                {label}
+              </th>
+            ))}
+            <th scope="col" className="px-3 py-2.5 text-right">{t.results.total}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {standings.map((row, index) => (
+            <tr key={row.team} className={`border-t border-line ${index === 0 ? "text-heat-text" : "text-body"}`}>
+              <td className="px-3 py-2.5 font-display text-lg font-bold">{index + 1}</td>
+              <th scope="row" className="px-3 py-2.5 font-semibold">
+                <div className="flex items-center gap-2.5">
+                  <Image
+                    src={heatSeaTeamLogos[row.team]!}
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 shrink-0 rounded-full border border-line object-cover"
+                  />
+                  {row.team}
+                </div>
+              </th>
+              <td className="px-3 py-2.5 text-right tabular-nums">{row.mandel}</td>
+              <td className="px-3 py-2.5 text-right tabular-nums">{row.kills}</td>
+              <td className="px-3 py-2.5 text-right tabular-nums">{row.assets}</td>
+              <td className="px-3 py-2.5 text-right font-display text-lg font-bold tabular-nums">{row.total}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// One DF HEAT SEA group-stage scoreboard (Bảng A/B/C), each its own full section.
+export function HeatSeaScoreboard({
+  t,
+  id,
+  group,
+  lead,
+}: Props & { id: string; group: (typeof heatSeaGroups)[number]; lead?: string }) {
+  return (
+    <section id={id} className="panel border-t border-line bg-ink py-20 sm:py-28">
+      <div className={container}>
+        <SectionHeading
+          tone="heat"
+          eyebrow={`${heatSea.name} · ${heatSea.groupStageDates}`}
+          title={group.name}
+          lead={lead}
+        />
+        <ScoreboardTable t={t} standings={group.standings} />
+      </div>
+    </section>
+  );
+}
+
+// Vietnam Finals (Chung kết Việt Nam): the completed stage that seeds the SEA semifinal/final.
+export function HeatSeaFinal({ t }: Props) {
+  return (
+    <section id="chung-ket-vn" className="panel border-t border-line bg-ink py-20 sm:py-28">
+      <div className={container}>
+        <SectionHeading
+          tone="heat"
+          eyebrow={`${heatSea.name} · ${heatSeaFinalGroup.date}`}
+          title={t.heatSea.vnFinalTitle}
+          lead={t.heatSea.vnFinalLead}
+        />
+        <ScoreboardTable t={t} standings={heatSeaFinalGroup.standings} />
+      </div>
+    </section>
+  );
+}
+
+// All 15 DF HEAT SEA teams, grouped by bảng, as a logo grid.
+export function HeatSeaTeams({ t }: Props) {
+  return (
+    <section id="teams" className="panel border-t border-line bg-panel py-20 sm:py-28">
+      <div className={container}>
+        <SectionHeading tone="heat" eyebrow={heatSea.name} title={t.heatSea.teamsTitle} lead={t.heatSea.teamsLead} />
+
+        <div className="mt-10 grid gap-8 fp:mt-6 sm:grid-cols-3">
+          {heatSeaGroups.map((group) => (
+            <div key={group.name}>
+              <h3 className={factLabel}>{group.name}</h3>
+              <ul className="mt-3 grid grid-cols-1 gap-2">
+                {group.standings.map((row) => (
+                  <li key={row.team} className="flex items-center gap-3 border border-line bg-ink p-2.5">
+                    <Image
+                      src={heatSeaTeamLogos[row.team]!}
+                      alt=""
+                      width={36}
+                      height={36}
+                      className="h-9 w-9 shrink-0 rounded-full border border-line object-cover"
+                    />
+                    <span className="text-sm font-semibold text-heading">{row.team}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Road to DF HEAT SEA's semifinal and grand final: remaining stage dates and confirmed teams.
+export function HeatSeaStages({ t }: Props) {
+  const stageTitles: Record<(typeof heatSeaStages)[number]["key"], string> = {
+    playoff: t.heatSea.playoffTitle,
+    qualifierVn: t.heatSea.qualifierVnTitle,
+    qualifierTh: t.heatSea.qualifierThTitle,
+    qualifierId: t.heatSea.qualifierIdTitle,
+    semifinal: t.heatSea.semifinalTitle,
+    final: t.heatSea.finalTitle,
+  };
+  // qualifierVn's, the semifinal's and the final's remaining entrants are known quantities
+  // (the Play-Off's top 2, each country qualifier's top 1, and the semifinal's top 4)
+  // even though not yet decided.
+  const pendingNotes: Partial<Record<(typeof heatSeaStages)[number]["key"], readonly string[]>> = {
+    qualifierVn: t.heatSea.qualifierVnPending,
+    semifinal: t.heatSea.semifinalPending,
+    final: t.heatSea.finalPending,
+  };
+
+  return (
+    <section id="stages" className="panel border-t border-line bg-panel py-20 sm:py-28">
+      <div className={container}>
+        <SectionHeading tone="heat" eyebrow={t.heatSea.stagesEyebrow} title={t.heatSea.stagesTitle} lead={t.heatSea.stagesLead} />
+
+        <div className="mt-10 grid gap-6 fp:mt-6 sm:grid-cols-2 lg:grid-cols-3">
+          {heatSeaStages.map((stage) => (
+            <div key={stage.key} className="border border-line bg-ink p-5">
+              <p className={factLabel}>{stage.date}</p>
+              <h3 className="mt-2 font-display text-xl font-extrabold uppercase italic text-heading">
+                {stageTitles[stage.key]}
+              </h3>
+              <ul className="mt-4 space-y-2 text-sm">
+                {stage.teams.map((teamName) => (
+                  <li key={teamName} className="flex items-center gap-2 text-body">
+                    <Image
+                      src={heatSeaTeamLogos[teamName] ?? logoDeltaForceDefault}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="h-5 w-5 shrink-0 rounded-full border border-line object-cover"
+                    />
+                    {teamName}
+                  </li>
+                ))}
+                {(stage.teams.length as number) === 0 &&
+                  (pendingNotes[stage.key] ?? [t.heatSea.tbd]).map((note) => (
+                    <li key={note} className="flex items-center gap-2 text-muted">
+                      <Image
+                        src={logoDeltaForceDefault}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 shrink-0 rounded-full border border-line object-cover"
+                      />
+                      {note}
+                    </li>
+                  ))}
+                {stage.teams.length > 0 &&
+                  pendingNotes[stage.key]?.map((note) => (
+                    <li key={note} className="flex items-center gap-2 text-muted">
+                      <Image
+                        src={logoDeltaForceDefault}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 shrink-0 rounded-full border border-line object-cover"
+                      />
+                      {note}
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Rulebook({ t, available }: Props & { available: boolean }) {
   const { viewer, page, zoomIn, zoomOut, open, loading, error } = t.rulebook;
 
@@ -653,46 +975,107 @@ export function Strengths({ t }: Props) {
   );
 }
 
-export function Projects({ t }: Props) {
-  const images = [controlRoom, breakoutPoster];
+// A finished-project card: image with a "delivered" (and optional "latest") ribbon, name, body, tags and link.
+function ProjectCard({
+  project,
+  image,
+  lang,
+  t,
+  imageSizes,
+  horizontal = false,
+}: {
+  project: Dictionary["projects"]["items"][number];
+  image: StaticImageData;
+  lang: Locale;
+  t: Dictionary;
+  imageSizes: string;
+  horizontal?: boolean;
+}) {
+  return (
+    <article
+      className={`relative flex flex-col border bg-panel ${
+        project.latest ? "border-heat/60 shadow-[0_0_0_1px_var(--color-heat)]" : "border-line"
+      } ${horizontal ? "sm:flex-row" : ""}`}
+    >
+      {project.latest && <div className="absolute -inset-3 -z-10 bg-heat/20 blur-2xl" aria-hidden="true" />}
+      <div
+        className={`relative aspect-[4/3] overflow-hidden fp:aspect-auto fp:h-[22dvh] ${
+          horizontal ? "sm:aspect-auto sm:h-auto sm:w-80 sm:shrink-0" : ""
+        }`}
+      >
+        <Image src={image} alt={project.alt} fill placeholder="blur" sizes={imageSizes} className="object-cover object-top" />
+        <span className="clip-slant absolute left-0 top-4 bg-neon px-5 py-1 text-xs font-bold uppercase tracking-wider text-on-accent">
+          {t.projects.completed}
+        </span>
+        {project.latest && (
+          <span className="clip-slant absolute right-0 top-4 bg-heat px-5 py-1 text-xs font-bold uppercase tracking-wider text-on-accent">
+            {t.tournaments.latest}
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-7 fp:p-5">
+        <p className="text-sm font-semibold uppercase tracking-[0.15em] text-neon-text">{project.partner}</p>
+        <h3 className="mt-2 font-display text-3xl font-extrabold uppercase italic leading-tight text-heading">
+          {project.name}
+        </h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{project.body}</p>
+        <ul className="mt-5 flex flex-wrap gap-2 fp:mt-4">
+          {project.tags.map((tag) => (
+            <li key={tag} className="border border-line px-3 py-1 text-xs font-medium text-body">
+              {tag}
+            </li>
+          ))}
+        </ul>
+        {project.href && (
+          <Link
+            href={`/${lang}${project.href}`}
+            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-heat-text hover:underline"
+          >
+            {t.tournaments.link}
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function Projects({ t, lang }: LinkProps) {
+  const images = [heatPoster, breakoutPoster, controlRoom];
+  const featuredIndex = t.projects.items.findIndex((project) => project.latest);
+  const featured = featuredIndex >= 0 ? t.projects.items[featuredIndex] : undefined;
+  const rest = t.projects.items
+    .map((project, index) => ({ project, image: images[index] }))
+    .filter((_, index) => index !== featuredIndex);
 
   return (
     <section id="projects" className="panel py-20 sm:py-28">
       <div className={container}>
-        <SectionHeading eyebrow={t.projects.eyebrow} title={t.projects.title} lead={t.projects.lead} />
+        <SectionHeading eyebrow={t.projects.eyebrow} />
 
-        <div className="mt-12 grid gap-6 fp:mt-6 lg:grid-cols-2">
-          {t.projects.items.map((project, index) => (
-            <article key={project.name} className="flex flex-col border border-line bg-panel">
-              <div className="relative aspect-[4/3] overflow-hidden fp:aspect-auto fp:h-[22dvh]">
-                <Image
-                  src={images[index]}
-                  alt={project.alt}
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 36rem, 100vw"
-                  className="object-cover object-top"
-                />
-                <span className="clip-slant absolute left-0 top-4 bg-neon px-5 py-1 text-xs font-bold uppercase tracking-wider text-on-accent">
-                  {t.projects.completed}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col p-7 fp:p-5">
-                <p className="text-sm font-semibold uppercase tracking-[0.15em] text-neon-text">{project.partner}</p>
-                <h3 className="mt-2 font-display text-3xl font-extrabold uppercase italic leading-tight text-heading">
-                  {project.name}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{project.body}</p>
-                <ul className="mt-5 flex flex-wrap gap-2 fp:mt-4">
-                  {project.tags.map((tag) => (
-                    <li key={tag} className="border border-line px-3 py-1 text-xs font-medium text-body">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
+        <div className="mt-12 space-y-6 fp:mt-6">
+          {featured && (
+            <ProjectCard
+              project={featured}
+              image={images[featuredIndex]}
+              lang={lang}
+              t={t}
+              imageSizes="(min-width: 640px) 20rem, 100vw"
+              horizontal
+            />
+          )}
+          <div className="grid gap-6 sm:grid-cols-2">
+            {rest.map(({ project, image }) => (
+              <ProjectCard
+                key={project.name}
+                project={project}
+                image={image}
+                lang={lang}
+                t={t}
+                imageSizes="(min-width: 1024px) 24rem, 100vw"
+              />
+            ))}
+          </div>
         </div>
 
         <div className="mt-6 border border-line bg-panel p-7 fp:mt-4 fp:flex fp:items-center fp:gap-8 fp:px-5 fp:py-3">

@@ -22,7 +22,7 @@ export default async function Tournaments(props: PageProps) {
       />
       <main id="top">
         <TournamentsHero t={t} lang={lang} />
-        <Projects t={t} />
+        <Projects t={t} lang={lang} />
         <ContentStudy t={t} />
         <Contact t={t} />
       </main>
