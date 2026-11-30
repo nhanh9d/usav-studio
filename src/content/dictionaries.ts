@@ -67,7 +67,7 @@ const vi = {
   },
   heatSea: {
     eyebrow: "Giải đấu đang diễn ra",
-    lead: "DF HEAT SEA là giải khu vực Đông Nam Á do USAV phối hợp cùng ROG Community ID tổ chức, quy tụ các đội Việt Nam, Thái Lan và Indonesia tranh suất vào bán kết và chung kết tổng.",
+    lead: "DF HEAT SEA là giải đấu khu vực SEA do USAV phối hợp cùng ROG Community ID tổ chức, quy tụ các đội trong khu vực tranh suất vào bán kết và chung kết tổng.",
     groupStageTitle: "Kết quả vòng bảng",
     groupStageLead: "Ba bảng đấu A, B, C đã thi đấu xong ngày 21–22.11.2026. Top 1–2 mỗi bảng vào thẳng Chung kết Việt Nam, Top 3–4 dự Play-Off.",
     stagesTitle: "Lịch thi đấu sắp tới",
@@ -382,7 +382,7 @@ const en: Dictionary = {
   },
   heatSea: {
     eyebrow: "Tournament in progress",
-    lead: "DF HEAT SEA is a SEA region tournament organized by USAV with ROG Community ID, bringing together teams from Vietnam, Thailand and Indonesia to compete for a spot in the semifinal and grand final.",
+    lead: "DF HEAT SEA is a SEA region tournament organized by USAV with ROG Community ID, bringing together teams from across the region to compete for a spot in the semifinal and grand final.",
     groupStageTitle: "Group stage results",
     groupStageLead: "Groups A, B and C finished on 21-22.11.2026. Each group's top 1-2 advanced straight to the Vietnam Finals, top 3-4 go to the Play-Off.",
     stagesTitle: "Upcoming schedule",
