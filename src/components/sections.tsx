@@ -599,7 +599,11 @@ export function HeatSeaHero({ t, lang }: LinkProps) {
 function ScoreboardTable({
   t,
   standings,
-}: Props & { standings: readonly { team: string; mandel: number; kills: number; assets: number; total: number }[] }) {
+  notes,
+}: Props & {
+  standings: readonly { team: string; mandel: number; kills: number; assets: number; total: number }[];
+  notes?: readonly string[];
+}) {
   const columns = [t.results.mandel, t.results.killPoints, t.results.assetPoints];
 
   return (
@@ -615,6 +619,7 @@ function ScoreboardTable({
               </th>
             ))}
             <th scope="col" className="px-3 py-2.5 text-right">{t.results.total}</th>
+            {notes && <th scope="col" className="px-3 py-2.5">{t.heatSea.noteHeader}</th>}
           </tr>
         </thead>
         <tbody>
@@ -637,6 +642,7 @@ function ScoreboardTable({
               <td className="px-3 py-2.5 text-right tabular-nums">{row.kills}</td>
               <td className="px-3 py-2.5 text-right tabular-nums">{row.assets}</td>
               <td className="px-3 py-2.5 text-right font-display text-lg font-bold tabular-nums">{row.total}</td>
+              {notes && <td className="px-3 py-2.5 text-muted">{notes[index]}</td>}
             </tr>
           ))}
         </tbody>
@@ -652,6 +658,11 @@ export function HeatSeaScoreboard({
   group,
   lead,
 }: Props & { id: string; group: (typeof heatSeaGroups)[number]; lead?: string }) {
+  // Each group's top 1-2 advance to the Vietnam Finals, top 3-4 to the Play-Off, and the rest are eliminated.
+  const notes = group.standings.map((_, index) =>
+    index < 2 ? t.heatSea.vnFinalTitle : index < 4 ? t.heatSea.playoffTitle : t.heatSea.eliminated,
+  );
+
   return (
     <section id={id} className="panel border-t border-line bg-ink py-20 sm:py-28">
       <div className={container}>
@@ -661,7 +672,7 @@ export function HeatSeaScoreboard({
           title={group.name}
           lead={lead}
         />
-        <ScoreboardTable t={t} standings={group.standings} />
+        <ScoreboardTable t={t} standings={group.standings} notes={notes} />
       </div>
     </section>
   );
@@ -669,6 +680,11 @@ export function HeatSeaScoreboard({
 
 // Vietnam Finals (Chung kết Việt Nam): the completed stage that seeds the SEA semifinal/final.
 export function HeatSeaFinal({ t }: Props) {
+  // Top 1 goes straight to the grand final, top 2 to the semifinal, the rest to the Vietnam Qualifier.
+  const notes = heatSeaFinalGroup.standings.map((_, index) =>
+    index === 0 ? t.heatSea.finalTitle : index === 1 ? t.heatSea.semifinalTitle : t.heatSea.qualifierVnTitle,
+  );
+
   return (
     <section id="chung-ket-vn" className="panel border-t border-line bg-ink py-20 sm:py-28">
       <div className={container}>
@@ -678,7 +694,7 @@ export function HeatSeaFinal({ t }: Props) {
           title={t.heatSea.vnFinalTitle}
           lead={t.heatSea.vnFinalLead}
         />
-        <ScoreboardTable t={t} standings={heatSeaFinalGroup.standings} />
+        <ScoreboardTable t={t} standings={heatSeaFinalGroup.standings} notes={notes} />
       </div>
     </section>
   );
